@@ -19,6 +19,7 @@ const Navbar = () => {
     const links = <>
                         <li><NavLink to="/">Home</NavLink></li>
                         <li><NavLink to="/about">About</NavLink></li>
+                        <li><NavLink to="/disasters">Disasters</NavLink></li>
                        
                       {!user && 
                         <>

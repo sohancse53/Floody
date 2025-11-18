@@ -10,6 +10,9 @@ import MyProfile from "../pages/MyProfile";
 import UpdateProfile from "../pages/UpdateProfile";
 import ForgetPassword from "../pages/ForgetPassword";
 import PrivateRoute from "./PrivateRoute";
+import LoadingSpinner from "../components/LoadingSpinner";
+import Disasters from "../pages/Disasters";
+import DisasterDetails from "../pages/DisasterDetails";
 
 const router = createBrowserRouter([
     {
@@ -20,12 +23,25 @@ const router = createBrowserRouter([
             {
                 path:'/',
                 element:<Home/>,
-                loader:()=>fetch("/disaster.json")
+                
+              
             },
             {
                 path:'/about',
                 element:<h1 className="text-center mt-12 text-4xl">Comming soon</h1>,
                
+            },
+            {
+                path:'/disasters',
+                element:<Disasters/>,
+                loader:()=>fetch('https://eonet.gsfc.nasa.gov/api/v2.1/events?limit=10'),
+                   hydrateFallbackElement:<LoadingSpinner></LoadingSpinner>,
+               
+            },
+            {
+                path:'/disasters-details/:DisasterId',
+                element:<DisasterDetails/>,
+                
             },
             {
                 path:'/myprofile',
@@ -45,7 +61,8 @@ const router = createBrowserRouter([
                 element:<PrivateRoute>
                     <GameDetails/>
                 </PrivateRoute>,
-                loader:()=>fetch("/disaster.json")
+                loader:()=>fetch("/disaster.json"),
+                hydrateFallbackElement:<LoadingSpinner></LoadingSpinner>
             }
         ]
     },
